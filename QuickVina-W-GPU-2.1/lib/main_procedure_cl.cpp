@@ -138,7 +138,7 @@ void main_procedure_cl(cache& c, const std::vector<model>& ms,  const precalcula
 		else final_file = final_file + '\n' + (std::string)program1_file_n[i];
 		final_size += program1_size_n[i];
 	}
-	const char* final_files1_char = final_file.data();
+	const char* final_files1_char = final_file.data(); final_size = final_file.size();
 
 	programs[0] = clCreateProgramWithSource(context, 1, (const char**)&final_files1_char, &final_size, &err); checkErr(err);
 	SetupBuildProgramWithSource(programs[0], NULL, devices, include_path, addtion);
@@ -162,7 +162,7 @@ void main_procedure_cl(cache& c, const std::vector<model>& ms,  const precalcula
 		else final_file = final_file + '\n' + (std::string)program2_file_n[i];
 		final_size += program2_size_n[i];
 	}
-	const char* final_files2_char = final_file.data();
+	const char* final_files2_char = final_file.data(); final_size = final_file.size();
 
 	programs[1] = clCreateProgramWithSource(context, 1, (const char**)&final_files2_char, &final_size, &err); checkErr(err);
 	SetupBuildProgramWithSource(programs[1], NULL, devices, include_path, addtion);
